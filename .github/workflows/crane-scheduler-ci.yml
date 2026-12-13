@@ -3,18 +3,22 @@ name: crane-scheduler CI
 on:
   push:
     branches: [main]
+    paths:
+      - "services/crane-scheduler/**"
+      - ".github/workflows/crane-scheduler-ci.yml"
+      - ".github/workflows/node-service-ci.yml"
   pull_request:
+    paths:
+      - "services/crane-scheduler/**"
+      - ".github/workflows/crane-scheduler-ci.yml"
+      - ".github/workflows/node-service-ci.yml"
 
 permissions:
   contents: read
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - run: npm test
-        working-directory: services/crane-scheduler
+  ci:
+    uses: ./.github/workflows/node-service-ci.yml
+    with:
+      service: crane-scheduler
+      node-versions: '["24"]'
