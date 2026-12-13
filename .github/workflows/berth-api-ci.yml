@@ -3,18 +3,22 @@ name: berth-api CI
 on:
   push:
     branches: [main]
+    paths:
+      - "services/berth-api/**"
+      - ".github/workflows/berth-api-ci.yml"
+      - ".github/workflows/node-service-ci.yml"
   pull_request:
+    paths:
+      - "services/berth-api/**"
+      - ".github/workflows/berth-api-ci.yml"
+      - ".github/workflows/node-service-ci.yml"
 
 permissions:
   contents: read
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: npm test
-        working-directory: services/berth-api
+  ci:
+    uses: ./.github/workflows/node-service-ci.yml
+    with:
+      service: berth-api
+      node-version: ${{vars.NODE_VERSIONS}}
